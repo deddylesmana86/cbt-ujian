@@ -3,56 +3,104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Ujian Berbasis Android</title>
+  <title>CBT Ujian Digital - SMP Negeri 4 Waru Sidoarjo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #0f172a;
-      --bg-card: #1e293b;
-      --bg-hover: #334155;
+      --bg-base: #060913;
+      --bg-surface: rgba(17, 24, 39, 0.78);
+      --bg-elevated: rgba(30, 41, 59, 0.7);
+      --bg-input: rgba(10, 15, 28, 0.85);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #06b6d4;
+      --accent-glow: rgba(59, 130, 246, 0.35);
       --success: #10b981;
+      --success-glow: rgba(16, 185, 129, 0.3);
       --danger: #ef4444;
+      --danger-glow: rgba(239, 68, 68, 0.25);
       --warning: #f59e0b;
-      --border: #334155;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-active: rgba(59, 130, 246, 0.6);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      -webkit-user-select: none; /* Blokir seleksi teks */
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-user-select: none;
       user-select: none;
     }
 
+    html, body {
+      overscroll-behavior: none;
+      touch-action: pan-y;
+    }
+
     body {
-      background-color: var(--bg-main);
+      background-color: var(--bg-base);
+      background-image: 
+        radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 85%, rgba(6, 182, 212, 0.12), transparent 40%);
+      background-attachment: fixed;
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* Header Sticky */
+    /* Header Glassmorphism */
     header {
-      background-color: var(--bg-card);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
+      background: rgba(10, 15, 28, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
       z-index: 100;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-logo {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      mix-blend-mode: lighten;
+      filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.4));
+    }
+
+    .header-text {
+      display: flex;
+      flex-direction: column;
     }
 
     .header-title {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      background: linear-gradient(90deg, #ffffff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-subtitle {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
     }
 
     .badge-group {
@@ -62,16 +110,26 @@
     }
 
     .badge {
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      background-color: var(--bg-main);
-      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background-color: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-subtle);
+      letter-spacing: 0.3px;
     }
 
-    .badge-timer { color: var(--warning); }
-    .badge-warn { color: var(--danger); border-color: var(--danger); }
+    .badge-timer { 
+      color: #fbbf24; 
+      border-color: rgba(245, 158, 11, 0.35);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.15);
+    }
+    
+    .badge-warn { 
+      color: #f87171; 
+      border-color: rgba(239, 68, 68, 0.45);
+      box-shadow: 0 0 12px var(--danger-glow);
+    }
 
     /* Container Utama */
     .container {
@@ -82,141 +140,245 @@
       flex: 1;
     }
 
+    /* Banner Logo di Paling Atas */
+    .top-logo-banner {
+      text-align: center;
+      margin-bottom: 18px;
+      padding-top: 4px;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .top-logo-circle {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, rgba(6, 182, 212, 0.06) 55%, transparent 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .top-logo-img {
+      width: 98px;
+      height: 98px;
+      object-fit: contain;
+      mix-blend-mode: lighten;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
+    }
+
+    .school-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .school-loc {
+      font-size: 0.82rem;
+      color: var(--accent-cyan);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+    }
+
+    /* Card Glassmorphism */
     .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+      background: var(--bg-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 26px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     h2 {
-      font-size: 1.3rem;
-      margin-bottom: 8px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
 
     p.subtitle {
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       margin-bottom: 20px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     /* Form Input */
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     label {
       display: block;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     input[type="text"], input[type="number"] {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background-color: var(--bg-main);
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-input);
       color: var(--text-main);
       font-size: 1rem;
+      font-weight: 500;
       outline: none;
+      transition: all 0.2s ease;
       -webkit-user-select: text;
       user-select: text;
     }
 
     input:focus {
-      border-color: var(--primary);
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px var(--accent-glow);
     }
 
     .info-box {
-      background-color: rgba(59, 130, 246, 0.1);
-      border: 1px solid var(--primary);
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(6, 182, 212, 0.08));
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
       display: none;
     }
 
     .info-box div {
-      margin-bottom: 4px;
-      font-size: 0.95rem;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
     }
 
-    /* Tombol */
+    .info-box div:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-box strong {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .info-box span {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Tombol Modern */
     .btn {
       width: 100%;
-      padding: 13px;
+      padding: 14px 18px;
       border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 600;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
+      transition: all 0.2s ease;
       display: inline-flex;
       justify-content: center;
       align-items: center;
       gap: 8px;
+      letter-spacing: 0.2px;
     }
 
-    .btn-primary { background-color: var(--primary); color: white; }
-    .btn-primary:hover { background-color: var(--primary-hover); }
-    .btn-success { background-color: var(--success); color: white; }
-    .btn-secondary { background-color: var(--bg-hover); color: var(--text-main); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary { 
+      background: linear-gradient(135deg, var(--accent-blue), #2563eb);
+      color: white; 
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+    .btn-primary:hover:not(:disabled) { 
+      filter: brightness(1.1);
+    }
+
+    .btn-success { 
+      background: linear-gradient(135deg, var(--success), #059669);
+      color: white; 
+      box-shadow: 0 4px 16px var(--success-glow);
+    }
+
+    .btn-secondary { 
+      background-color: var(--bg-elevated); 
+      color: var(--text-main); 
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn:disabled { 
+      opacity: 0.45; 
+      cursor: not-allowed; 
+      box-shadow: none;
+    }
 
     /* Area Soal */
     .soal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .soal-nomor {
-      font-weight: 700;
-      color: var(--primary);
-      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      font-size: 1rem;
+      background: rgba(6, 182, 212, 0.12);
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(6, 182, 212, 0.25);
     }
 
     .soal-img {
       max-width: 100%;
       max-height: 260px;
-      border-radius: 8px;
-      margin-bottom: 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
       display: block;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-subtle);
     }
 
     .soal-teks {
-      font-size: 1.05rem;
-      line-height: 1.6;
-      margin-bottom: 18px;
+      font-size: 1.04rem;
+      line-height: 1.65;
+      margin-bottom: 20px;
       white-space: pre-line;
+      color: #f1f5f9;
     }
 
     /* Pilihan Jawaban */
     .opsi-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .opsi-item {
-      background-color: var(--bg-main);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px 15px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 16px;
       cursor: pointer;
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      transition: 0.15s;
+      gap: 14px;
+      transition: all 0.18s ease;
     }
 
     .opsi-item:active {
@@ -224,81 +386,87 @@
     }
 
     .opsi-item.selected {
-      background-color: rgba(59, 130, 246, 0.18);
-      border-color: var(--primary);
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(6, 182, 212, 0.12));
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 16px rgba(59, 130, 246, 0.18);
     }
 
     .opsi-huruf {
-      min-width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
+      min-width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      font-size: 0.9rem;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      transition: all 0.18s ease;
     }
 
     .opsi-item.selected .opsi-huruf {
-      background-color: var(--primary);
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
       color: white;
-      border-color: var(--primary);
+      border-color: transparent;
     }
 
     .opsi-teks {
-      font-size: 0.98rem;
-      line-height: 1.45;
-      padding-top: 2px;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      padding-top: 3px;
     }
 
     /* Navigasi Bawah */
     .nav-buttons {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 20px;
+      gap: 12px;
+      margin-top: 22px;
     }
 
     /* Grid Nomor Soal */
     .grid-nomor {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: 9px;
       margin-top: 12px;
     }
 
     .num-box {
-      height: 40px;
-      border-radius: 8px;
-      background-color: var(--bg-main);
-      border: 1px solid var(--border);
+      height: 42px;
+      border-radius: 10px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      transition: all 0.15s ease;
     }
 
     .num-box.answered {
-      background-color: rgba(16, 185, 129, 0.2);
-      border-color: var(--success);
-      color: var(--success);
+      background-color: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #34d399;
     }
 
     .num-box.active {
-      border: 2px solid var(--primary);
-      color: var(--text-main);
+      border: 2px solid var(--accent-cyan);
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.3);
     }
 
     /* Modal Peringatan Curang */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(3, 7, 18, 0.88);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -307,30 +475,40 @@
     }
 
     .modal-box {
-      background-color: var(--bg-card);
-      border: 2px solid var(--danger);
-      border-radius: 14px;
-      padding: 24px;
+      background: #111827;
+      border: 1px solid rgba(239, 68, 68, 0.6);
+      box-shadow: 0 0 40px rgba(239, 68, 68, 0.25);
+      border-radius: 18px;
+      padding: 26px 22px;
       max-width: 400px;
       width: 100%;
       text-align: center;
     }
 
     .modal-box h3 {
-      color: var(--danger);
+      color: #f87171;
       margin-bottom: 10px;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
+      font-weight: 800;
     }
 
     .modal-box p {
       color: var(--text-main);
-      font-size: 0.95rem;
-      margin-bottom: 20px;
-      line-height: 1.5;
+      font-size: 0.94rem;
+      margin-bottom: 22px;
+      line-height: 1.55;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      opacity: 0.75;
     }
 
     .hidden { display: none !important; }
-    .text-danger { color: var(--danger); font-size: 0.88rem; margin-top: 6px; }
+    .text-danger { color: #f87171; font-size: 0.85rem; margin-top: 8px; font-weight: 500; }
     .text-center { text-align: center; }
   </style>
 </head>
@@ -338,19 +516,34 @@
 
   <!-- HEADER -->
   <header>
-    <div class="header-title" id="headerTitle">CBT UJIAN DIGITAL</div>
+    <div class="brand-wrapper">
+      <img src="smp4wr.jpg" alt="Logo SMPN 4 Waru" class="header-logo" onerror="this.style.display='none'">
+      <div class="header-text">
+        <div class="header-title" id="headerTitle">SMP NEGERI 4 WARU</div>
+        <div class="header-subtitle">CBT Ujian Digital • Sidoarjo</div>
+      </div>
+    </div>
     <div class="badge-group hidden" id="examBadges">
-      <div class="badge badge-warn" id="badgePelanggaran">Pelanggaran: 0/3</div>
+      <div class="badge badge-warn" id="badgePelanggaran">0/3</div>
       <div class="badge badge-timer" id="badgeTimer">60:00</div>
     </div>
   </header>
 
   <div class="container">
 
+    <!-- LOGO DI PALING ATAS (DI ATAS KOTAK LOGIN) -->
+    <div id="topLogoBanner" class="top-logo-banner">
+      <div class="top-logo-circle">
+        <img src="smp4wr.jpg" alt="Logo SMP Negeri 4 Waru Sidoarjo" class="top-logo-img" onerror="this.parentElement.style.display='none'">
+      </div>
+      <div class="school-name">SMP NEGERI 4 WARU</div>
+      <div class="school-loc">Kabupaten Sidoarjo</div>
+    </div>
+
     <!-- HALAMAN 1: LOGIN NIS -->
     <div id="pageLogin" class="card">
       <h2>Verifikasi Peserta Ujian</h2>
-      <p class="subtitle">Masukkan Nomor Induk Siswa (NIS) Anda dengan benar. Dilarang keluar dari aplikasi selama ujian berlangsung.</p>
+      <p class="subtitle">Masukkan Nomor Induk Siswa (NIS) Anda dengan benar. Dilarang keluar dari aplikasi atau menekan tombol bilah navigasi selama ujian berlangsung.</p>
 
       <div class="form-group">
         <label for="inputNis">Nomor Induk Siswa (NIS)</label>
@@ -361,10 +554,10 @@
       <button class="btn btn-primary" id="btnCekNis" onclick="cekDataSiswa()">Cek Data Siswa</button>
 
       <!-- Detail Siswa Setelah Ditemukan -->
-      <div class="info-box" id="boxDataSiswa" style="margin-top: 16px;">
-        <div><strong>NIS:</strong> <span id="dispNis">-</span></div>
-        <div><strong>Nama:</strong> <span id="dispNama">-</span></div>
-        <div><strong>Kelas:</strong> <span id="dispKelas">-</span></div>
+      <div class="info-box" id="boxDataSiswa" style="margin-top: 18px;">
+        <div><strong>NIS</strong> <span id="dispNis">-</span></div>
+        <div><strong>Nama Siswa</strong> <span id="dispNama">-</span></div>
+        <div><strong>Kelas</strong> <span id="dispKelas">-</span></div>
       </div>
 
       <button class="btn btn-success hidden" id="btnMulaiUjian" onclick="mulaiUjian()">Mulai Kerjakan Soal</button>
@@ -374,8 +567,8 @@
     <div id="pageExam" class="hidden">
       <div class="card">
         <div class="soal-header">
-          <span class="soal-nomor" id="labelNomorSoal">Soal 1 dari 10</span>
-          <span style="font-size: 0.85rem; color: var(--text-muted);" id="labelSiswaAktif"></span>
+          <span class="soal-nomor" id="labelNomorSoal">Soal 1 / 10</span>
+          <span style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;" id="labelSiswaAktif"></span>
         </div>
 
         <img id="imgSoal" class="soal-img hidden" src="" alt="Gambar Soal">
@@ -391,49 +584,53 @@
 
       <!-- Navigasi Nomor & Tombol Selesai -->
       <div class="card">
-        <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px;">Navigasi Nomor Soal:</div>
+        <div style="font-size: 0.86rem; font-weight: 600; color: var(--text-muted); margin-bottom: 10px;">Navigasi Nomor Soal:</div>
         <div class="grid-nomor" id="gridNomor"></div>
 
-        <button class="btn btn-success" id="btnSelesai" style="margin-top: 20px;" onclick="konfirmasiSelesai()">Kumpulkan Jawaban</button>
+        <button class="btn btn-success" id="btnSelesai" style="margin-top: 22px;" onclick="konfirmasiSelesai()">Kumpulkan Jawaban</button>
       </div>
     </div>
 
     <!-- HALAMAN 3: SELESAI & HASIL -->
     <div id="pageFinish" class="card hidden text-center">
-      <div style="font-size: 3rem; margin-bottom: 10px;">&#9989;</div>
+      <div style="font-size: 3.2rem; margin-bottom: 10px;">&#9989;</div>
       <h2>Ujian Telah Selesai</h2>
-      <p class="subtitle">Jawaban Anda telah tersimpan secara aman ke server sekolah.</p>
+      <p class="subtitle">Jawaban Anda telah tersimpan secara aman ke server SMP Negeri 4 Waru Sidoarjo.</p>
 
       <div class="info-box" style="display: block; text-align: left;">
-        <div><strong>Nama:</strong> <span id="resNama">-</span></div>
-        <div><strong>Kelas:</strong> <span id="resKelas">-</span></div>
-        <div><strong>Pelanggaran Tercatat:</strong> <span id="resPelanggaran">0</span> kali</div>
-        <div style="margin-top: 10px; font-size: 1.2rem; color: var(--success);">
-          <strong>Nilai Akhir: <span id="resSkor">-</span></strong>
+        <div><strong>Nama Siswa</strong> <span id="resNama">-</span></div>
+        <div><strong>Kelas</strong> <span id="resKelas">-</span></div>
+        <div><strong>Pelanggaran Tercatat</strong> <span id="resPelanggaran">0 kali</span></div>
+        <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 1.15rem;">
+          <strong style="color: #34d399;">Nilai Akhir</strong> <span id="resSkor" style="color: #34d399; font-size: 1.3rem;">-</span>
         </div>
       </div>
 
-      <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 14px;">
+      <p style="font-size: 0.84rem; color: var(--text-muted); margin-top: 16px;">
         Silakan tutup aplikasi ini setelah menunjukkan bukti selesai kepada pengawas.
       </p>
     </div>
 
   </div>
 
+  <footer>
+    &copy; 2026 Sistem Ujian Digital • SMP Negeri 4 Waru Sidoarjo
+  </footer>
+
   <!-- MODAL PERINGATAN ANTI-CURANG -->
   <div class="modal-overlay" id="modalCheat">
     <div class="modal-box">
       <h3>&#9888; PERINGATAN KEAMANAN!</h3>
-      <p id="cheatMessage">Anda terdeteksi meninggalkan layar ujian atau membuka aplikasi lain.</p>
+      <p id="cheatMessage">Anda terdeteksi meninggalkan layar ujian atau membuka bilah navigasi.</p>
       <button class="btn btn-primary" onclick="tutupModalCheat()">Saya Mengerti & Lanjutkan</button>
     </div>
   </div>
 
   <script>
     // =====================================================================
-    // KONFIGURASI UTAMA (WAJIB DIISI DENGAN URL APPS SCRIPT TAHAP 2)
+    // KONFIGURASI UTAMA
     // =====================================================================
-    const SCRIPT_URL = "PASTE_URL_WEB_APP_APPS_SCRIPT_ANDA_DI_SINI";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwQ6YhT-gqsIWEIqYApYikkX5BIW2slInzG06lmm-BkKfvDaHLDbs0FWGRLCuSbDG2v/exec";
     const DURASI_MENIT = 60;         // Lama waktu ujian dalam menit
     const MAKS_PELANGGARAN = 3;      // Batas maksimal keluar layar sebelum auto-submit
     // =====================================================================
@@ -441,12 +638,81 @@
     let siswaData = null;
     let daftarSoal = [];
     let indexSoal = 0;
-    let jawabanUser = {}; // Format: { "noAsli": "A" }
+    let jawabanUser = {};
     let pelanggaran = 0;
     let ujianAktif = false;
     let waktuSisaDetik = DURASI_MENIT * 60;
     let timerInterval = null;
     let sedangMengirim = false;
+    let wakeLock = null;
+
+    // =====================================================================
+    // FUNGSI KONTROL BILAH NAVIGASI ANDROID (IMMERSIVE & KUNCI TOMBOL BACK)
+    // =====================================================================
+    async function matikanBilahNavigasiAndroid() {
+      const elem = document.documentElement;
+      try {
+        if (elem.requestFullscreen) {
+          await elem.requestFullscreen({ navigationUI: "hide" });
+        } else if (elem.webkitRequestFullscreen) {
+          await elem.webkitRequestFullscreen();
+        } else if (elem.msRequestFullscreen) {
+          await elem.msRequestFullscreen();
+        }
+      } catch (e) {}
+
+      kunciTombolBackAndroid();
+
+      if (navigator.keyboard && navigator.keyboard.lock) {
+        navigator.keyboard.lock(["Escape", "Backspace", "BrowserBack"]).catch(() => {});
+      }
+
+      if ('wakeLock' in navigator) {
+        try {
+          wakeLock = await navigator.wakeLock.request('screen');
+        } catch (e) {}
+      }
+    }
+
+    function aktifkanKembaliBilahNavigasi() {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      }
+      if (navigator.keyboard && navigator.keyboard.unlock) {
+        navigator.keyboard.unlock();
+      }
+      if (wakeLock) {
+        wakeLock.release().catch(() => {});
+        wakeLock = null;
+      }
+    }
+
+    let backTrapTerpasang = false;
+    function kunciTombolBackAndroid() {
+      if (backTrapTerpasang) return;
+      backTrapTerpasang = true;
+
+      history.pushState({ ujian: true }, "", location.href);
+      history.pushState({ ujian: true }, "", location.href);
+
+      window.addEventListener("popstate", () => {
+        if (ujianAktif && !sedangMengirim) {
+          history.pushState({ ujian: true }, "", location.href);
+          catatPelanggaran("Dilarang menekan tombol Kembali (Back) pada bilah navigasi Android!");
+        }
+      });
+
+      window.addEventListener("beforeunload", (e) => {
+        if (ujianAktif && !sedangMengirim) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+      });
+    }
 
     // 1. CEK DATA SISWA BERDASARKAN NIS
     async function cekDataSiswa() {
@@ -498,12 +764,13 @@
 
     // 2. MULAI UJIAN & AMBIL SOAL
     async function mulaiUjian() {
+      matikanBilahNavigasiAndroid();
+
       const btn = document.getElementById('btnMulaiUjian');
       btn.disabled = true;
       btn.textContent = "Mengunduh soal...";
 
       try {
-        // Cek apakah ada sesi tersimpan di HP jika sebelumnya tertutup
         const savedState = localStorage.getItem(`ujian_${siswaData.nis}`);
         if (savedState) {
           const parsed = JSON.parse(savedState);
@@ -522,7 +789,6 @@
             return;
           }
 
-          // Acak urutan pilihan A-B-C-D untuk setiap nomor soal
           daftarSoal = json.soal.map(item => {
             const opsiAsli = [
               { key: 'A', text: item.opsiA },
@@ -538,9 +804,9 @@
           });
         }
 
-        // Masuk ke tampilan ujian
         ujianAktif = true;
         document.getElementById('pageLogin').classList.add('hidden');
+        document.getElementById('topLogoBanner').classList.add('hidden');
         document.getElementById('pageExam').classList.remove('hidden');
         document.getElementById('examBadges').classList.remove('hidden');
         document.getElementById('labelSiswaAktif').textContent = `${siswaData.nama} (${siswaData.kelas})`;
@@ -565,10 +831,9 @@
       const soal = daftarSoal[idx];
       const noAsli = String(soal.no);
 
-      document.getElementById('labelNomorSoal').textContent = `Soal ${idx + 1} dari ${daftarSoal.length}`;
+      document.getElementById('labelNomorSoal').textContent = `Soal ${idx + 1} / ${daftarSoal.length}`;
       document.getElementById('teksSoal').textContent = soal.pertanyaan;
 
-      // Gambar jika ada
       const imgEl = document.getElementById('imgSoal');
       if (soal.gambar && soal.gambar.trim() !== "") {
         imgEl.src = soal.gambar;
@@ -577,7 +842,6 @@
         imgEl.classList.add('hidden');
       }
 
-      // Render Opsi A, B, C, D
       const containerOpsi = document.getElementById('containerOpsi');
       containerOpsi.innerHTML = "";
       const labelTampil = ['A', 'B', 'C', 'D'];
@@ -595,7 +859,6 @@
         containerOpsi.appendChild(div);
       });
 
-      // Atur tombol navigasi
       document.getElementById('btnPrev').disabled = (idx === 0);
       document.getElementById('btnNext').disabled = (idx === daftarSoal.length - 1);
 
@@ -651,24 +914,33 @@
       }, 1000);
     }
 
-    // 5. DETEKSI ANTI-CURANG (KELUAR APLIKASI / MINIMIZE / SPLIT SCREEN)
+    // 5. DETEKSI ANTI-CURANG
     function aktifkanAntiCurang() {
+      const onFullscreenExit = () => {
+        const isFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
+        if (!isFullscreen && ujianAktif && !sedangMengirim) {
+          catatPelanggaran("Anda memunculkan bilah navigasi Android atau keluar dari mode layar penuh!");
+        }
+      };
+      document.addEventListener("fullscreenchange", onFullscreenExit);
+      document.addEventListener("webkitfullscreenchange", onFullscreenExit);
+
       document.addEventListener("visibilitychange", () => {
         if (document.hidden && ujianAktif && !sedangMengirim) {
-          catatPelanggaran();
+          catatPelanggaran("Anda terdeteksi menekan tombol Home/Recent Apps atau berpindah aplikasi!");
         }
       });
 
       window.addEventListener("blur", () => {
         if (ujianAktif && !sedangMengirim) {
-          catatPelanggaran();
+          catatPelanggaran("Anda terdeteksi meninggalkan layar ujian!");
         }
       });
     }
 
     let jedaDeteksi = false;
-    function catatPelanggaran() {
-      if (jedaDeteksi) return; // Mencegah double trigger bersamaan antara blur & visibilitychange
+    function catatPelanggaran(pesan = "Anda terdeteksi meninggalkan layar ujian.") {
+      if (jedaDeteksi) return;
       jedaDeteksi = true;
       setTimeout(() => { jedaDeteksi = false; }, 1500);
 
@@ -680,7 +952,7 @@
         kirimJawabanKeServer(true, "Batas pelanggaran keluar layar tercapai!");
       } else {
         document.getElementById('cheatMessage').innerHTML =
-          `Anda terdeteksi meninggalkan layar ujian.<br><br><strong>Pelanggaran ke-${pelanggaran} dari maksimal ${MAKS_PELANGGARAN}.</strong><br>Jika mencapai batas, ujian otomatis terkunci dan dikirim!`;
+          `${pesan}<br><br><strong>Pelanggaran ke-${pelanggaran} dari maksimal ${MAKS_PELANGGARAN}.</strong><br>Jika mencapai batas, ujian otomatis terkunci dan dikirim!`;
         document.getElementById('modalCheat').style.display = 'flex';
       }
     }
@@ -691,6 +963,9 @@
 
     function tutupModalCheat() {
       document.getElementById('modalCheat').style.display = 'none';
+      if (ujianAktif && !sedangMengirim) {
+        matikanBilahNavigasiAndroid();
+      }
     }
 
     // 6. KIRIM JAWABAN KE GOOGLE SHEETS
@@ -712,6 +987,7 @@
       ujianAktif = false;
       clearInterval(timerInterval);
       tutupModalCheat();
+      aktifkanKembaliBilahNavigasi();
 
       const btnSelesai = document.getElementById('btnSelesai');
       btnSelesai.disabled = true;
@@ -725,7 +1001,6 @@
         jawaban: jawabanUser
       };
 
-      // Kirim menggunakan text/plain agar terhindar dari blokir CORS browser/WebView
       try {
         const res = await fetch(SCRIPT_URL, {
           method: 'POST',
@@ -754,15 +1029,16 @@
     function tampilkanHalamanSelesai(skor) {
       document.getElementById('pageExam').classList.add('hidden');
       document.getElementById('examBadges').classList.add('hidden');
+      document.getElementById('topLogoBanner').classList.remove('hidden');
       document.getElementById('pageFinish').classList.remove('hidden');
 
       document.getElementById('resNama').textContent = siswaData.nama;
       document.getElementById('resKelas').textContent = siswaData.kelas;
-      document.getElementById('resPelanggaran').textContent = pelanggaran;
+      document.getElementById('resPelanggaran').textContent = `${pelanggaran} kali`;
       document.getElementById('resSkor').textContent = skor;
     }
 
-    // HELPER: SIMPAN LOKAL & ACAK ARRAY
+    // HELPER
     function simpanLokal() {
       if (!siswaData) return;
       const state = {
